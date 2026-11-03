@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 40;
-  background: #131d303d;
+  background: #23395c24;
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
   display: flex;
@@ -17,11 +17,15 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border-radius: 30px;
-  background: #f9f9fc;
+  background: linear-gradient(155deg, #fffffff0, #f1f6ffce);
+  border: 1px solid #ffffffc7;
+  backdrop-filter: blur(40px) saturate(160%);
+  -webkit-backdrop-filter: blur(40px) saturate(160%);
   padding: 30px;
   box-shadow:
     0 25px 100px #15264030,
-    inset 0 1px 0 #fff;
+    inset 0 1px 1px #fff,
+    inset 0 -1px 1px #60789b24;
 }
 .modal.wide {
   max-width: 560px;
@@ -149,7 +153,7 @@
   transform: translateX(-50%);
   max-width: calc(100vw - 40px);
   width: max-content;
-  background: #fffffff0;
+  background: linear-gradient(145deg, #ffffffe0, #f1f7ffad);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
   color: #1c1c1e;

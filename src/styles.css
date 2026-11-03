@@ -6,9 +6,9 @@
   --tint: #007aff;
   --muted: #737379;
   --border: #e5e5ea;
-  --card: #fff;
-  --glass: rgba(255, 255, 255, 0.72);
-  --shadow: 0 8px 32px #1d31500b;
+  --card: rgba(255, 255, 255, 0.7);
+  --glass: rgba(255, 255, 255, 0.38);
+  --shadow: 0 12px 36px #38587812;
   color-scheme: light;
 }
 * {
@@ -16,6 +16,12 @@
 }
 body {
   margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 0% 0%, #b8dfff 0%, transparent 48%),
+    radial-gradient(ellipse at 100% 30%, #dccfff 0%, transparent 48%),
+    radial-gradient(ellipse at 10% 100%, #bfece1 0%, transparent 52%), #f1f5fc;
+  background-attachment: fixed;
 }
 button,
 input,
@@ -101,9 +107,12 @@ legend {
   width: 246px;
   padding: 35px 20px 24px;
   border-right: 1px solid #fff9;
-  background: linear-gradient(155deg, #ffffffb8, #edf1fcbd);
-  backdrop-filter: blur(30px) saturate(150%);
-  -webkit-backdrop-filter: blur(30px) saturate(150%);
+  background: linear-gradient(155deg, #ffffff7a, #eff5ff45);
+  backdrop-filter: blur(36px) saturate(160%);
+  -webkit-backdrop-filter: blur(36px) saturate(160%);
+  box-shadow:
+    inset -1px 0 0 #fff9,
+    6px 0 28px #44669308;
   height: 100dvh;
   position: fixed;
   display: flex;
@@ -168,10 +177,11 @@ legend {
 }
 .sidebar nav button.active {
   color: #007aff;
-  background: #ffffffa8;
+  background: linear-gradient(155deg, #ffffffcc, #ffffff66);
   box-shadow:
-    inset 0 1px 0 #fff,
-    0 4px 14px #2d4d8010;
+    inset 0 1px 1px #fff,
+    inset 0 -1px 1px #4e739522,
+    0 5px 16px #2d4d8012;
   font-weight: 600;
 }
 .nav-count {
@@ -267,10 +277,14 @@ main {
 }
 .notification-button {
   position: relative;
-  background: var(--glass);
+  background: linear-gradient(145deg, #ffffffa6, var(--glass));
+  border: 1px solid #ffffffa8;
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
   box-shadow:
-    inset 0 1px 0 #fff,
-    0 2px 8px #1d315008;
+    inset 0 1px 1px #fff,
+    inset 0 -1px 1px #53699518,
+    0 5px 16px #37578212;
 }
 .notification-button i {
   position: absolute;
@@ -410,20 +424,29 @@ main {
   transform: scale(0.97);
 }
 .button.dark {
-  background: var(--tint);
+  background: linear-gradient(165deg, #53a8ff, #007aff 60%, #0869e8);
+  border-color: #8ac2ff;
   color: #fff;
-  box-shadow: 0 3px 10px #007aff1c;
+  box-shadow:
+    inset 0 1px 1px #ffffff80,
+    inset 0 -1px 1px #0053b963,
+    0 5px 14px #007aff2a;
 }
 .button.dark:hover {
-  background: #006de5;
+  background: linear-gradient(165deg, #419dff, #0070ee 60%, #005fd8);
 }
 .button.outline {
-  border-color: #d8e5ff;
-  background: #edf4ff;
+  border-color: #ffffffb8;
+  background: linear-gradient(155deg, #ffffffb3, #e0edff70);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    inset 0 1px 1px #fff,
+    0 3px 12px #35609b0d;
   color: #007aff;
 }
 .button.outline:hover {
-  background: #e2edff;
+  background: linear-gradient(155deg, #ffffffd9, #d7e8ff99);
 }
 .button.soft {
   background: #edf9f1;
