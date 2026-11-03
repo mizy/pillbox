@@ -29,26 +29,20 @@ export default function Settings({
   const [days, setDays] = useState(30);
   const [calendarFile, setCalendarFile] = useState<File>();
   const [pendingImport, setPendingImport] = useState<Data>();
-  async function enableReminders() {
+  async function enableSystemNotifications() {
     if (!('Notification' in window)) {
-      message('此浏览器暂不支持系统通知，iPhone 请先添加到主屏幕，或使用下方日历提醒。');
+      message('应用内提醒已开启。系统通知需添加到主屏幕并授权，锁屏提醒请使用下方日历。');
       return;
     }
     try {
       const permission = await Notification.requestPermission();
       if (permission !== 'granted') {
-        message('通知权限未开启，可使用下方日历提醒。');
+        message('应用内提醒已开启。系统通知未授权，锁屏提醒可使用下方日历。');
         return;
       }
-      if (
-        change(
-          (d) => ({ ...d, settings: { ...d.settings, reminders: true } }),
-          '应用打开时会提示到点用药',
-        )
-      )
-        await notify('小药仓提醒已开启', '应用打开时，到点会提醒你记录用药。');
+      await notify('小药仓提醒已开启', '应用打开时，到点会提醒你记录用药。');
     } catch {
-      message('通知未能开启，请使用系统日历提醒。');
+      message('应用内提醒已开启，系统通知未能发送。锁屏提醒请使用系统日历。');
     }
   }
   function exportCalendar() {
@@ -108,16 +102,24 @@ export default function Settings({
             {data.settings.reminders ? '已开启' : '未开启'}
           </span>
         </div>
-        <button
-          className="button outline"
-          onClick={
-            data.settings.reminders
-              ? () => change((d) => ({ ...d, settings: { reminders: false } }), '已关闭应用通知')
-              : enableReminders
-          }
-        >
-          {data.settings.reminders ? '关闭前台通知' : '开启前台通知'}
-        </button>
+        <div className="calendar-actions">
+          <button
+            className="button outline"
+            onClick={() =>
+              change(
+                (d) => ({ ...d, settings: { reminders: !d.settings.reminders } }),
+                data.settings.reminders ? '已关闭到点提醒' : '应用内到点提醒已开启',
+              )
+            }
+          >
+            {data.settings.reminders ? '关闭到点提醒' : '开启到点提醒'}
+          </button>
+          {data.settings.reminders && (
+            <button className="text-button" onClick={enableSystemNotifications}>
+              允许系统通知
+            </button>
+          )}
+        </div>
         <p className="field-help">
           关闭应用或锁屏后，纯本地 PWA 无法保证定时唤醒。需要后台提醒时，请使用下面的系统日历方案。
         </p>
