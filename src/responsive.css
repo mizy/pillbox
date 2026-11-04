@@ -317,22 +317,9 @@
   .inventory-grid,
   .plan-list {
     grid-template-columns: 1fr;
+  }
+  .plan-list {
     gap: 15px;
-  }
-  .inventory-card {
-    padding: 23px;
-  }
-  .inventory-head h3 {
-    font-size: 17px;
-  }
-  .inventory-count strong {
-    font-size: 42px;
-  }
-  .inventory-details p {
-    font-size: 12px;
-  }
-  .inventory-actions .badge {
-    font-size: 10px;
   }
   .plan-card {
     padding: 23px;

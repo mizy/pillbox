@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react';
-import { Archive, Edit3, PackagePlus, Pill, Plus, Syringe } from 'lucide-react';
+import { Archive, PackagePlus, Pill, Plus, Syringe } from 'lucide-react';
 import {
   balance,
   dailyUsage,
@@ -77,42 +77,41 @@ export function Inventory({
                 <span className={`med-icon ${med.kind}`}>
                   {med.kind === 'injection' ? <Syringe /> : <Pill />}
                 </span>
-                <div>
+                <div className="inventory-name">
                   <h3>{med.name}</h3>
                   <p>{med.specification || (med.kind === 'injection' ? '注射用药' : '口服用药')}</p>
                 </div>
-                <button
-                  className="icon-button"
-                  aria-label={`编辑${med.name}`}
-                  onClick={() => onEdit(med)}
+                <strong
+                  className="inventory-count"
+                  aria-label={`当前剩余 ${quantity(amount)} ${med.unit}`}
                 >
-                  <Edit3 size={17} />
-                </button>
-              </div>
-              <div className="inventory-count">
-                <span>当前剩余</span>
-                <strong>
                   {quantity(amount)}
                   <small> {med.unit}</small>
                 </strong>
               </div>
-              {med.packSize > 0 && (
-                <p className="pack-count">
-                  折合 {Math.floor(amount / med.packSize)} 整支
-                  {amount % med.packSize > 0
-                    ? ` ＋ ${quantity(amount % med.packSize)} ${med.unit}`
-                    : ''}
-                  <small>按逐支使用估算</small>
-                </p>
-              )}
               <div className="inventory-details">
                 <p>
-                  <span>按当前方案预计</span>
-                  <b>{usage > 0 ? `约可用 ${Math.floor(amount / usage)} 天` : '按需使用'}</b>
+                  <b title="按当前方案预计">
+                    {usage > 0 ? `约可用 ${Math.floor(amount / usage)} 天` : '按需使用'}
+                  </b>
+                  {med.packSize > 0 && (
+                    <span title="按逐支使用估算">
+                      折合 {Math.floor(amount / med.packSize)} 整支
+                      {amount % med.packSize > 0
+                        ? ` ＋ ${quantity(amount % med.packSize)} ${med.unit}`
+                        : ''}
+                    </span>
+                  )}
+                  {med.packSize === 0 && med.expiresOn && (
+                    <span className={med.expiresOn < dayKey() ? 'amber-text' : ''}>
+                      有效期至 {med.expiresOn}
+                      {med.expiresOn < dayKey() ? ' · 已过期' : ''}
+                    </span>
+                  )}
                 </p>
-                <p>
-                  <span>最近一次</span>
-                  <b>
+                <p className="inventory-recent">
+                  <span>
+                    最近{' '}
                     {last
                       ? new Date(last.at).toLocaleString('zh-CN', {
                           month: 'numeric',
@@ -121,25 +120,31 @@ export function Inventory({
                           minute: '2-digit',
                         })
                       : '尚未记录'}
-                  </b>
-                </p>
-                {med.expiresOn && (
-                  <p>
-                    <span>有效期至</span>
-                    <b className={med.expiresOn < dayKey() ? 'amber-text' : ''}>
-                      {med.expiresOn}
+                  </span>
+                  {med.packSize > 0 && med.expiresOn && (
+                    <span className={med.expiresOn < dayKey() ? 'amber-text' : ''}>
+                      有效期至 {med.expiresOn}
                       {med.expiresOn < dayKey() ? ' · 已过期' : ''}
-                    </b>
-                  </p>
-                )}
+                    </span>
+                  )}
+                </p>
               </div>
               <div className="inventory-actions">
                 <span className={`badge ${amount <= med.lowStock ? 'amber' : 'green'}`}>
                   {amount <= med.lowStock ? '库存偏低' : '库存充足'}
                 </span>
-                <button className="text-button" onClick={() => setStock(med)}>
-                  <PackagePlus size={16} /> 补货 / 盘点
-                </button>
+                <div>
+                  <button
+                    className="text-button inventory-edit"
+                    aria-label={`编辑${med.name}`}
+                    onClick={() => onEdit(med)}
+                  >
+                    编辑
+                  </button>
+                  <button className="text-button" onClick={() => setStock(med)}>
+                    <Plus size={14} /> 补货 / 盘点
+                  </button>
+                </div>
               </div>
             </article>
           );
