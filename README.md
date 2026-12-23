@@ -40,7 +40,7 @@ npm test
 npm run build
 ```
 
-推送 `miaozhuang/pillbox` 分支后，GitHub Actions 验证并发布 `dist` 到 GitHub Pages。Vite 使用相对资源地址，Service Worker 作用域限定在项目路径。
+推送 `main` 分支后，GitHub Actions 验证并发布 `dist` 到 GitHub Pages。Vite 使用相对资源地址，Service Worker 作用域限定在项目路径。
 
 `src/domain.ts` 负责库存和计划规则；`src/storage.ts` 负责校验和持久化；`src/reminders.ts` 负责日历导出和通知；`src/App.tsx` 负责页面编排和保存后更新 UI。各页面复用这些入口。
 
